@@ -72,8 +72,8 @@ func (c cli) readScript(path string, captions bool, presetName, themePath string
 
 		return script, ass.Preset{}, nil
 	}
-	if (presetName != "" && themePath != "") || (themePath == stream && path == stream) {
-		return ass.Script{}, ass.Preset{}, ctxerrors.Wrap(commerr.ErrInvalidArgument, "choose one of --preset and --theme-file and use stdin once")
+	if themePath == stream && path == stream {
+		return ass.Script{}, ass.Preset{}, ctxerrors.Wrap(commerr.ErrInvalidArgument, "use stdin for at most one of --theme-file and --spec")
 	}
 	preset, err := c.loadPreset(presetName, themePath)
 	if err != nil {
@@ -140,8 +140,8 @@ type themeOptions struct {
 
 func (c cli) theme(ctx context.Context, opts themeOptions) error {
 	preset, custom, style, target, source := opts.preset, opts.custom, opts.style, opts.target, opts.source
-	if (preset != "" && custom != "") || (custom == stream && source == stream) {
-		return ctxerrors.Wrap(commerr.ErrInvalidArgument, "choose one of --preset and --theme-file and use stdin once")
+	if custom == stream && source == stream {
+		return ctxerrors.Wrap(commerr.ErrInvalidArgument, "use stdin for at most one of --theme-file and the input file")
 	}
 	look, err := c.loadPreset(preset, custom)
 	if err != nil {
@@ -236,8 +236,10 @@ func (c cli) tags(source string) error {
 	return nil
 }
 
+// loadPreset returns the named preset, the theme file, or the named preset with the
+// theme file's fields replacing its values when both are given.
 func (c cli) loadPreset(name, path string) (ass.Preset, error) {
-	if path != "" {
+	if path != "" && name == "" {
 		preset, err := decodeFile[ass.Preset](path, c.input)
 		if err != nil {
 			return ass.Preset{}, ctxerrors.Wrap(err, "read theme file")
@@ -251,6 +253,11 @@ func (c cli) loadPreset(name, path string) (ass.Preset, error) {
 	preset, err := ass.LookupPreset(name)
 	if err != nil {
 		return ass.Preset{}, ctxerrors.Wrap(err, "look up preset")
+	}
+	if path != "" {
+		if err := decodeInto(path, c.input, &preset); err != nil {
+			return ass.Preset{}, ctxerrors.Wrap(err, "read theme overrides")
+		}
 	}
 
 	return preset, nil

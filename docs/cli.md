@@ -24,7 +24,7 @@ description: Commands, flags, JSON formats, file editing, and shell completion.
 | `completion SHELL` | Generate completion for Bash, Zsh, Fish, or PowerShell. |
 | `fonts-install --preset NAME` | Install one built-in preset's required fonts. Omit the flag for all presets. |
 
-Flags can appear before or after the positional input. Run `assctl COMMAND --help` for command-specific options. `--output` defaults to stdout and accepts `-`. `create`, `captions` and `tags` default to stdin for their JSON specs. `captions` and `theme` use `black-gold` when neither `--preset` nor `--theme-file` is given, and the two flags cannot be combined. An explicit output file may replace an existing file. Omit the output path or write to a new file to keep the original.
+Flags can appear before or after the positional input. Run `assctl COMMAND --help` for command-specific options. `--output` defaults to stdout and accepts `-`. `create`, `captions` and `tags` default to stdin for their JSON specs. `captions` and `theme` use `black-gold` when neither `--preset` nor `--theme-file` is given. With both flags, the theme file changes only the preset fields it lists. See [custom themes](#custom-themes). An explicit output file may replace an existing file. Omit the output path or write to a new file to keep the original.
 
 The command tree and help use Cobra. Run `assctl completion SHELL --help` for installation instructions for your shell.
 
@@ -173,5 +173,21 @@ Use `assctl presets --json` and save one complete object as `theme.json`. Edit t
 assctl captions --theme-file theme.json --spec timing.json --output captions.ass
 assctl theme --theme-file theme.json --output themed.ass captions.ass
 ```
+
+To change only part of a preset, pass `--preset` with a theme file that lists just the fields to change. Every field the file leaves out keeps the preset's value. This file turns the `shorts-impact` text red and thickens its outline, and keeps its font, size and placement:
+
+```json
+{
+  "Text": "&H000000FF",
+  "Outline": 7
+}
+```
+
+```bash
+assctl captions --preset shorts-impact --theme-file red.json --spec timing.json --output captions.ass
+assctl theme --preset shorts-impact --theme-file red.json --output themed.ass captions.ass
+```
+
+The field names are the ones `assctl presets --json` prints. An unknown field name stops the command with an error.
 
 Colors in style and preset JSON use ASS hexadecimal order, with blue before red. Opacity values run from `&H00&` for opaque to `&HFF&` for transparent. The renderer needs the chosen font installed or attached to the media. See the [libass format guide](https://github.com/libass/libass/wiki/ASS-File-Format-Guide).

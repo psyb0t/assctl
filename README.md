@@ -75,7 +75,7 @@ See [rendered previews of every preset](https://psyb0t.github.io/assctl/presets/
 | `social-hook` | Barlow Condensed ExtraBold, yellow with a black outline, upper-center | White |
 | `the-bold` | THE BOLD FONT free version, white with a black outline, lower-middle | Yellow |
 
-Run `assctl presets --json` to see the full values. Use one of those objects as a starting point for `--theme-file` with `captions` or `theme`. Inline overrides in an existing subtitle still take effect.
+Run `assctl presets --json` to see the full values. Use one of those objects as a starting point for `--theme-file` with `captions` or `theme`, or pass `--preset` with a theme file that lists only the fields to change. Inline overrides in an existing subtitle still take effect.
 
 Social presets keep text inside the safe area TikTok, YouTube Shorts and Instagram Reels publish for their buttons and captions, on a vertical video of any size. `assctl safe-area FILE` checks any subtitle file against one platform or all three. Fonts download from their upstream sources through `fonts-install`, or straight into the subtitle file with `--embed-preset-fonts`, so the machine that renders the video needs no installed fonts. See [font licenses, source downloads, and positioning](https://psyb0t.github.io/assctl/presets/).
 

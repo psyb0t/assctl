@@ -67,32 +67,42 @@ func (c cli) read(path string) (*ass.Document, error) {
 
 func decodeFile[T any](path string, input io.Reader) (T, error) {
 	var result T
+	if err := decodeInto(path, input, &result); err != nil {
+		return result, err
+	}
+
+	return result, nil
+}
+
+// decodeInto decodes one JSON object onto target. Fields the object leaves out keep
+// the values target already has.
+func decodeInto[T any](path string, input io.Reader, target *T) error {
 	reader, err := openInput(path, input)
 	if err != nil {
-		return result, ctxerrors.Wrap(err, "open JSON input")
+		return ctxerrors.Wrap(err, "open JSON input")
 	}
 	data, readErr := io.ReadAll(io.LimitReader(reader, maxSpecBytes+1))
 	if err := errors.Join(readErr, reader.Close()); err != nil {
-		return result, ctxerrors.Wrap(err, "read JSON input")
+		return ctxerrors.Wrap(err, "read JSON input")
 	}
 	if len(data) > maxSpecBytes {
-		return result, ctxerrors.Wrap(errSpecTooLarge, "read JSON input")
+		return ctxerrors.Wrap(errSpecTooLarge, "read JSON input")
 	}
 	if err := validateJSONFields(data); err != nil {
-		return result, ctxerrors.Wrap(err, "validate JSON fields")
+		return ctxerrors.Wrap(err, "validate JSON fields")
 	}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
-	if err := decoder.Decode(&result); err != nil {
-		return result, ctxerrors.Wrap(err, "decode JSON input")
+	if err := decoder.Decode(target); err != nil {
+		return ctxerrors.Wrap(err, "decode JSON input")
 	}
 	var extra json.RawMessage
 	if err := decoder.Decode(&extra); !errors.Is(err, io.EOF) {
-		return result, ctxerrors.Wrap(commerr.ErrInvalidArgument, "JSON input must contain one value")
+		return ctxerrors.Wrap(commerr.ErrInvalidArgument, "JSON input must contain one value")
 	}
 
-	return result, nil
+	return nil
 }
 
 func (c cli) save(path, content string) error {

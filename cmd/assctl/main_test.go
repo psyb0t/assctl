@@ -43,6 +43,23 @@ func TestCommandLifecycle(t *testing.T) {
 	themeFile := filepath.Join(t.TempDir(), "theme.json")
 	require.NoError(t, os.WriteFile(themeFile, custom, 0o600))
 	assert.Contains(t, runCLI(t, source, "captions", "--theme-file", themeFile), "Custom Font")
+
+	// A partial theme file next to --preset replaces only the fields it names.
+	overrides := filepath.Join(t.TempDir(), "overrides.json")
+	require.NoError(t, os.WriteFile(overrides, []byte(`{"Text": "&H000000FF", "Outline": 7}`), 0o600))
+	merged := runCLI(t, source, "captions", "--preset", "shorts-impact", "--theme-file", overrides)
+	assert.Contains(t, merged, "Style: Text,Anton,")
+	assert.Contains(t, merged, ",&H000000FF,")
+	assert.Contains(t, merged, ",1,7,0,")
+	assert.NotContains(t, merged, "&H0000E8FF,")
+
+	themed := filepath.Join(t.TempDir(), "themed.ass")
+	require.NoError(t, os.WriteFile(themed, data, 0o600))
+	runCLI(t, source, "theme", "--preset", "clean", "--theme-file", overrides, "--output", themed, themed)
+	restyled, err := os.ReadFile(themed)
+	require.NoError(t, err)
+	assert.Contains(t, string(restyled), ",&H000000FF,")
+	assert.Contains(t, string(restyled), "DejaVu Sans")
 }
 
 func TestMalformedInputs(t *testing.T) {

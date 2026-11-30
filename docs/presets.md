@@ -120,7 +120,7 @@ ASS files store family names. Install the fonts on the machine that renders the 
 
 ## Customize a preset
 
-Run `assctl presets --json` and save one object as a custom theme. Edit its fields, then use `--theme-file`. The [CLI guide](cli.md#custom-themes) shows the commands and color format. Box presets create separate background and foreground events for new captions. Applying a theme to an existing file changes style definitions.
+Run `assctl presets --json` and save one object as a custom theme. Edit its fields, then use `--theme-file`. To change a few values of a preset, pass `--preset` with a theme file that lists only those fields. The [CLI guide](cli.md#custom-themes) shows the commands and color format. Box presets create separate background and foreground events for new captions. Applying a theme to an existing file changes style definitions.
 
 ## Caption placement
 

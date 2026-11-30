@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.0 (2026-11-30)
+
+- `captions` and `theme` accept `--preset` together with `--theme-file`. The theme file then lists only the fields to change, such as `{"Text": "&H000000FF"}`, and every other value comes from the preset. A theme file on its own still has to hold a complete theme, and reading both the theme and the input from stdin is still rejected.
+
 ## v0.4.2 (2026-11-30)
 
 - Added rendered previews of all 11 caption presets, with each preset's primary and secondary karaoke colors shown on the same sample.

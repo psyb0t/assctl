@@ -59,6 +59,8 @@ assctl validate styled.ass
 
 Pick a whole look, including the font, colors, background, outline, shadow, and placement. Tweak any of it when the defaults aren't your thing.
 
+See [rendered previews of every preset](https://psyb0t.github.io/assctl/presets/#preset-previews) and [compare the three portrait positions](https://psyb0t.github.io/assctl/positions/#position-previews).
+
 | Preset | Text and background | Secondary karaoke color |
 | --- | --- | --- |
 | `black-gold` | Bold white text, opaque black box | Gold |

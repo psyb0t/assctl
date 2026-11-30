@@ -36,6 +36,12 @@ Foreground and background styles receive the same geometry when a caption preset
 
 For files without dimensions, layout follows libass: 384 x 288 when both are missing, normally a 4:3 ratio when one is missing, with the renderer's special 1280 x 1024 case. Like libass, assctl treats a dimension of zero or less as missing. assctl does not inspect a video to discover its dimensions.
 
+### Position previews
+
+The same `tiktok-bold` caption in three full portrait frames. From left to right, the positions are `portrait-upper`, `portrait-center` and `portrait-lower-middle`.
+
+![Portrait upper, center and lower-middle captions shown side by side](./assets/presets/portrait-positions.webp)
+
 ## Existing overrides
 
 Nonzero event margins and inline `\an`, `\pos`, `\move`, or `\r` tags retain their ASS precedence. A style change preserves them, so an explicitly positioned event might not move. Inspect the event and use `edit` when changing that authored behavior is intentional.

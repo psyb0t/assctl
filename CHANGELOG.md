@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.4.2 (2026-11-30)
+
+- Added rendered previews of all 11 caption presets, with each preset's primary and secondary karaoke colors shown on the same sample.
+- Added a side-by-side preview of all three portrait positions.
+
 ## v0.4.1 (2026-11-27)
 
 - The agent skill's Docker examples now run with `--network none`, because the image already holds every preset font and `validate` and `burn` need no network. The skill also warns that the container can write to the mounted directory, so it should hold only the inputs and the output.

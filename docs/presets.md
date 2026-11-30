@@ -25,6 +25,54 @@ A custom theme file can set `SideMarginRatio` for both sides and `RightMarginRat
 
 Karaoke tags control the primary and secondary colors. Existing inline tags can override style fields.
 
+## Preset previews
+
+These are frames rendered from `assctl captions` with FFmpeg and libass. Every sample uses `portrait-center` for a consistent comparison. "MAKE" shows the primary color and "IT MOVE" shows the secondary karaoke color. See the [position previews](positions.md#position-previews) for full portrait frames.
+
+**`black-gold`**
+
+![Bold white and gold text on an opaque black box](./assets/presets/black-gold.webp)
+
+**`ivory-navy`**
+
+![Ivory and sky-blue serif text on a navy box](./assets/presets/ivory-navy.webp)
+
+**`mint-plum`**
+
+![Mint and peach monospace text on a plum box](./assets/presets/mint-plum.webp)
+
+**`clean`**
+
+![White and sky-blue text with a black outline](./assets/presets/clean.webp)
+
+**`tiktok-bold`**
+
+![Bold white and yellow TikTok Sans text with a black outline](./assets/presets/tiktok-bold.webp)
+
+**`reels-bold`**
+
+![Condensed white and yellow Barlow text with a black outline](./assets/presets/reels-bold.webp)
+
+**`shorts-impact`**
+
+![Yellow and white Anton text with a black outline](./assets/presets/shorts-impact.webp)
+
+**`social-center`**
+
+![White and yellow Anton text with a black outline](./assets/presets/social-center.webp)
+
+**`social-box`**
+
+![White and yellow TikTok Sans text on a translucent black box](./assets/presets/social-box.webp)
+
+**`social-hook`**
+
+![Condensed yellow and white Barlow text with a black outline](./assets/presets/social-hook.webp)
+
+**`the-bold`**
+
+![Heavy uppercase white and yellow text with a black outline](./assets/presets/the-bold.webp)
+
 ## Install fonts
 
 ```bash
